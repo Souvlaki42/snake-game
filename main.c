@@ -71,8 +71,10 @@ void place_food(Food *food, Snake *snake, const int PLAY_SIZE) {
 
     bool found = false;
     for (size_t i = 0; i < snake->count; i++) {
-      if (point_cmp(&snake->items[i], &food->position))
+      if (point_cmp(&snake->items[i], &food->position)) {
         found = true;
+        break;
+      }
     }
 
     if (!found)
@@ -215,20 +217,25 @@ int main() {
 
     if (point_cmp(&new_head, &food.position)) {
       switch (food.type) {
-      case FOOD_NORMAL:
+      case FOOD_NORMAL: {
         score++;
         break;
-      case FOOD_POISON:
+      }
+      case FOOD_POISON: {
         score--;
         break;
-      case FOOD_MULTIPLE:
+      }
+      case FOOD_MULTIPLE: {
         score += random() % 9 + 2;
         break;
-      case FOOD_SHRINK:
-        for (size_t i = 0; i < random() % (snake.count - 1) + 1; i++) {
+      }
+      case FOOD_SHRINK: {
+        size_t parts_to_remove = random() % (snake.count - 1) + 1;
+        for (size_t i = 0; i < parts_to_remove; i++) {
           UNUSED(da_pop(&snake));
         }
         break;
+      }
       }
       ma_engine_play_sound(&audio, EAT_SFX_FILE, NULL);
       place_food(&food, &snake, PLAY_SIZE);
@@ -246,7 +253,7 @@ int main() {
     }
 
     attron(COLOR_PAIR(3));
-    for (size_t i = 0; i < snake.count; ++i) {
+    for (size_t i = 0; i < snake.count; i++) {
       mvaddch(snake.items[i].y + 1, snake.items[i].x + 1, i == 0 ? 'O' : '*');
     }
     attroff(COLOR_PAIR(3));
