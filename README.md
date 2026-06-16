@@ -1,6 +1,12 @@
 # Snake
 
-A classic Snake game implementation in C++ using the ncurses library. The snake moves around collecting food to grow longer while avoiding walls and itself.
+A classic Snake game implementation in the terminal using C. The snake moves around collecting food to grow longer while avoiding walls and itself.
+
+External libraries used:
+
+- [miniaudio.h](https://github.com/mackron/miniaudio/blob/9634bedb5b5a2ca38c1ee7108a9358a4e233f14d/miniaudio.h)
+- [nob.h](https://github.com/tsoding/nob.h/blob/0a08926d8094fc4ae678155c5d73ae21d1f96f3f/nob.h)
+- [ncurses](https://invisible-island.net/ncurses)
 
 ## Preview
 
@@ -22,14 +28,16 @@ A classic Snake game implementation in C++ using the ncurses library. The snake 
 ## TODO
 
 - [ ] Fix flickering
+- [ ] Fix eat logic
+- [ ] Fix colors
 - [x] Add audio
 
 ## Building and Running
 
 Requirements:
 
-- C++ compiler with C++ 17 support
-- ncurses library:
+- GCC or clang
+- ncurses library
 
 ```bash
 sudo apt install libncurses-dev ncurses-doc
@@ -38,12 +46,11 @@ sudo apt install libncurses-dev ncurses-doc
 To build and run:
 
 ```bash
-g++ main.cpp -lncurses -o snake
-./snake
+cc -o nob nob.c
+./nob
 ```
 
 ## License
 
-This project is licensed under [MIT](LICENSE) license.
+This project is licensed under the public domain. Learn more [here](./LICENSE)
 [Apple_Crunch_18.wav by Koops](https://freesound.org/s/20281/) -- License: Attribution 4.0
-
