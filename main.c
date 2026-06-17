@@ -49,15 +49,6 @@ typedef struct {
   size_t capacity;
 } Snake;
 
-#define da_insert_at(da, pos, item)                                            \
-  do {                                                                         \
-    da_reserve((da), (da)->count + 1);                                         \
-    for (size_t it = (pos); it < (da)->count; ++it) {                          \
-      swap(__typeof__(item), (da)->items[it], (item));                         \
-    }                                                                          \
-    (da)->items[(da)->count++] = (item);                                       \
-  } while (0)
-
 void place_food(Food *food, Snake *snake, const int PLAY_SIZE) {
   for (;;) {
     food->position.x = 1 + (random() % (PLAY_SIZE - 2));
@@ -213,7 +204,11 @@ int main() {
       }
     }
 
-    da_insert_at(&snake, 0, new_head);
+    // proper insert 0
+    da_resize(&snake, snake.count + 1);
+    memmove(&snake.items[1], &snake.items[0],
+            sizeof(&snake.items) * snake.count - 1);
+    snake.items[0] = new_head;
 
     if (point_cmp(&new_head, &food.position)) {
       switch (food.type) {
