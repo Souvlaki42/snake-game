@@ -1,4 +1,4 @@
-# Snake
+# Snake.h
 
 A classic Snake game implementation in the terminal using C. The snake moves around collecting food to grow longer while avoiding walls and itself.
 
@@ -10,7 +10,7 @@ External libraries used:
 
 ## Preview
 
-![Preview of the game](./preview.png)
+![Preview of the game](../ncurses-cpp/preview.png)
 
 ## Features
 
@@ -52,5 +52,5 @@ cc -o nob nob.c
 
 ## License
 
-This project is licensed under the public domain. Learn more [here](./LICENSE)
+This project is licensed under the public domain. Learn more [here](../LICENSE)
 [Apple_Crunch_18.wav by Koops](https://freesound.org/s/20281/) -- License: Attribution 4.0
