@@ -29,7 +29,7 @@ External libraries used:
 
 - [ ] Fix flickering
 - [x] Fix eat logic
-- [ ] Fix colors
+- [x] Fix colors
 - [x] Add audio
 
 ## Building and Running
