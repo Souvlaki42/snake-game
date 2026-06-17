@@ -1,5 +1,5 @@
 #define MINIAUDIO_IMPLEMENTATION
-#include "miniaudio.h"
+#include "../libs/miniaudio.h"
 #include <algorithm>
 #include <curses.h>
 #include <fstream>
@@ -10,7 +10,7 @@
 
 #define DELAY 100'000 // 0.1 seconds to microseconds
 #define HIGH_SCORE_FILE "highscore.bin"
-#define EAT_SFX_FILE "eat.wav"
+#define EAT_SFX_FILE "../eat.wav"
 
 using std::vector, std::find, std::string, std::fstream, std::ios,
     std::unordered_map, std::to_string;
