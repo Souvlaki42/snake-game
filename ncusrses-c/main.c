@@ -1,8 +1,8 @@
 #define MINIAUDIO_IMPLEMENTATION
-#include "miniaudio.h"
+#include "../libs/miniaudio.h"
 
 #define NOB_IMPLEMENTATION
-#include "nob.h"
+#include "../libs/nob.h"
 
 #include <curses.h>
 #include <stdlib.h>
@@ -10,7 +10,7 @@
 
 #define DELAY 100000 // 0.1 seconds to microseconds
 #define HIGH_SCORE_FILE "highscore"
-#define EAT_SFX_FILE "eat.wav"
+#define EAT_SFX_FILE "../eat.wav"
 
 typedef struct {
   int x;
