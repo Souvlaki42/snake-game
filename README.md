@@ -28,7 +28,7 @@ External libraries used:
 ## TODO
 
 - [ ] Fix flickering
-- [ ] Fix eat logic
+- [x] Fix eat logic
 - [ ] Fix colors
 - [x] Add audio
 
